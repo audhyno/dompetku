@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id" data-tema="terang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<title>Dompetku: Catatan Keuangan, Anggaran &amp; Tabungan</title>
+<meta name="description" content="Catat pemasukan dan pengeluaran dalam hitungan detik. Anggaran per kategori, transaksi rutin otomatis, transfer antar dompet, target tabungan, laporan grafik, ekspor Excel, kunci PIN. Gratis, tanpa akun, data hanya di perangkatmu.">
+<meta name="theme-color" content="#f5f7f6">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="ikon/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dompetku">
+<link rel="preload" href="font/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script src="js/tema.js"></script>
+</head>
+<body>
+<a class="selip" href="#isi">Langsung ke isi</a>
+<div class="tata">
+  <aside class="samping">
+    <a class="merek" href="#/"><img src="ikon/ikon.svg" alt="" width="34" height="34"><span>Dompetku</span></a>
+    <nav id="navSamping" aria-label="Menu utama"></nav>
+    <p class="samping-kaki kecil redup">Data tersimpan di perangkat ini saja.</p>
+  </aside>
+  <main id="isi" tabindex="-1"><div class="memuat"><span class="putar"></span>Memuat…</div></main>
+</div>
+<nav class="bawah" id="navBawah" aria-label="Menu cepat"></nav>
+<div id="kunci" class="layar-kunci" hidden></div>
+<noscript><p class="noscript">Dompetku butuh JavaScript untuk berjalan.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
