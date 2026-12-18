@@ -1,6 +1,6 @@
 // Penyimpanan data di perangkat (localStorage). Bila PIN aktif, seluruh data
 // dienkripsi AES-GCM 256 dengan kunci dari PIN (PBKDF2-SHA256, 250.000 iterasi).
-import { uid, hariIni } from './util.js';
+import { uid, hariIni, toast } from './util.js';
 
 const KUNCI = 'dompetku-v1';
 const ITERASI = 250000;
@@ -71,7 +71,8 @@ function lengkapi(d) {
 
 // ---------- Kriptografi ----------
 const enc = new TextEncoder(), dec = new TextDecoder();
-const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+// Dipotong per 32 KB: spread ke fromCharCode gagal untuk data besar (batas jumlah argumen)
+const b64 = (buf) => { const u = new Uint8Array(buf); let t = ''; for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(t); };
 const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 async function turunkanKunci(pin, garam) {
   const bahan = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']);
@@ -113,10 +114,11 @@ export function kunciSekarang() {
 }
 
 export async function aturPin(pinBaru) {
+  const lama = { garamPin, kunciAes, terenkripsi };
   garamPin = crypto.getRandomValues(new Uint8Array(16));
   kunciAes = await turunkanKunci(pinBaru, garamPin);
   terenkripsi = true;
-  await tulis();
+  try { await tulis(); } catch (e) { ({ garamPin, kunciAes, terenkripsi } = lama); throw e; }
 }
 export async function hapusPin() {
   terenkripsi = false; kunciAes = null; garamPin = null;
@@ -133,9 +135,13 @@ export async function cekPin(pin) {
 let tunda = null, antre = Promise.resolve();
 async function tulis() {
   if (!S) return;
-  const isi = terenkripsi && kunciAes ? await enkripsi(S) : JSON.stringify(S);
-  try { localStorage.setItem(KUNCI, isi); } catch (e) { console.error('Gagal menyimpan', e); throw e; }
+  try { localStorage.setItem(KUNCI, terenkripsi && kunciAes ? await enkripsi(S) : JSON.stringify(S)); gagalSimpan = false; } catch (e) {
+    console.error('Gagal menyimpan', e);
+    if (!gagalSimpan) toast('Gagal menyimpan data: penyimpanan browser penuh atau diblokir. Unduh cadangan di Pengaturan.', { jenis: 'galat' });
+    gagalSimpan = true; throw e;
+  }
 }
+let gagalSimpan = false;
 export function simpan() {
   clearTimeout(tunda);
   tunda = setTimeout(() => { antre = antre.then(tulis).catch(() => {}); }, 250);
