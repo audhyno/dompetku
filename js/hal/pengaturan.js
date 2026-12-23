@@ -62,6 +62,7 @@ export function render(el) {
       <p><b>Dompetku</b> adalah pencatat keuangan pribadi yang berjalan sepenuhnya di browser. Tidak ada akun, tidak ada server, tidak ada iklan atau pelacak. Semua data tersimpan di penyimpanan lokal perangkat ini.</p>
       <p class="kecil redup">Batasan: tidak terhubung ke rekening bank atau e-wallet, jadi transaksi dicatat manual (atau otomatis lewat transaksi rutin). Data tidak tersinkron antar-perangkat. Pindahkan dengan cadangan .json.</p>
       <p class="kecil redup">Pintasan keyboard: <kbd>N</kbd> catat transaksi.</p>
+      <p class="kecil redup">Dibuat oleh <a href="https://audhyno.vercel.app" target="_blank" rel="noopener">Dude Audhyno Danarto</a>.</p>
     </div>
   </section>`;
 

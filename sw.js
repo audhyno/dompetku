@@ -1,5 +1,5 @@
 // Service worker: Dompetku tetap jalan tanpa internet.
-const VERSI = 'f49fdb088b';
+const VERSI = '26613e4c96';
 const INTI = 'dk-inti-' + VERSI;
 const FILE = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest', 'font/jakarta-latin.woff2', 'font/jakarta-latin-ext.woff2',
